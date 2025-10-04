@@ -6,8 +6,11 @@ class Settings(BaseSettings):
     MONGO_URI: str = "mongodb://localhost:27017"
     DB_NAME: str = "tarea"
 
-    class Config:
-        env_file = ".env"  # lee variables desde el archivo .env en la raíz
+    APP_NAME2: str = "FastAPI Mongo App 2"
+    MONGO_URI2: str = "mongodb://localhost:27017"
+    DB_NAME2: str = "supermercado"
 
-# Instancia global para usar en toda la app
+    class Config:
+        env_file = ".env"
+
 settings = Settings()

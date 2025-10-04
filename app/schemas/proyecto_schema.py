@@ -2,7 +2,6 @@ from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel
 
-
 class ProyectoDTO(BaseModel):
     nombre_proyecto: str
     fecha_inicio: datetime

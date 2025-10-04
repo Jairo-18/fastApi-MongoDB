@@ -2,8 +2,6 @@ from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, Field
 
-
-# 🟢 Modelo principal (lo que devuelve la API)
 class TareaDTO(BaseModel):
     id: Optional[str] = Field(None, alias="_id")
     nombre_tarea: str
@@ -13,7 +11,6 @@ class TareaDTO(BaseModel):
     id_responsable: int
     id_estado_tarea: int
     tiempo_ejecucion: Optional[int] = None
-
     class Config:
         orm_mode = True
         allow_population_by_field_name = True
@@ -30,8 +27,6 @@ class TareaDTO(BaseModel):
             }
         }
 
-
-# 🟡 DTO para creación (no se envía el id)
 class TareaCreateDTO(BaseModel):
     nombre_tarea: str
     fecha_inicio: datetime
@@ -55,7 +50,6 @@ class TareaCreateDTO(BaseModel):
         }
 
 
-# 🔵 DTO para actualización (campos opcionales)
 class TareaUpdateDTO(BaseModel):
     nombre_tarea: Optional[str] = None
     fecha_inicio: Optional[datetime] = None
