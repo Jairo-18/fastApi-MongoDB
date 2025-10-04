@@ -1,7 +1,7 @@
 from typing import List
 from fastapi import APIRouter, Depends
 from app.controllers.tarea_controller import TareaController
-from app.schemas.tarea_schema import TareaDTO
+from app.schemas.tarea_schema import TareaCreateDTO, TareaDTO
 from app.core.database import MongoDB
 from app.services.tarea_service import TareaService
 
@@ -13,7 +13,7 @@ def get_controller():
     return TareaController(service)
 
 @router.post("/", response_model=TareaDTO)
-async def create_tarea(tarea: TareaDTO, controller: TareaController = Depends(get_controller)):
+async def create_tarea(tarea: TareaCreateDTO, controller: TareaController = Depends(get_controller)):
     return await controller.create_tarea(tarea)
 
 @router.get("/", response_model=List[TareaDTO])
@@ -24,6 +24,10 @@ async def list_tareas(controller: TareaController = Depends(get_controller)):
 async def get_tarea(tarea_id: str, controller: TareaController = Depends(get_controller)):
     return await controller.get_tarea(tarea_id)
 
+@router.get("/reporte", response_model=List[dict])
+async def reporte_tareas(controller: TareaController = Depends(get_controller)):
+    return await controller.get_reporte()
+
 @router.put("/{tarea_id}", response_model=TareaDTO)
 async def update_tarea(tarea_id: str, tarea: TareaDTO, controller: TareaController = Depends(get_controller)):
     return await controller.update_tarea(tarea_id, tarea.dict(exclude_unset=True))
@@ -31,3 +35,4 @@ async def update_tarea(tarea_id: str, tarea: TareaDTO, controller: TareaControll
 @router.delete("/{tarea_id}")
 async def delete_tarea(tarea_id: str, controller: TareaController = Depends(get_controller)):
     return await controller.delete_tarea(tarea_id)
+
